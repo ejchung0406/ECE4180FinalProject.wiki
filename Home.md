@@ -9,7 +9,8 @@ In this ECE4180 final project, our team designed and implemented a self-balancin
 ## Table of Contents
 - [Project Idea](#project-idea)
 - [Main Parts](#main-parts)
-- [Schematic](#schematic)
+- [Schematic and Design](#schematic-and-design)
+- [Demo](#demo)
 - [Source Code](#source-code)
 - [Future Direction](#future-direction)
 
@@ -32,17 +33,33 @@ We built the self-balancing robot with mbed using the PID (Proportional-Integral
 - [XT60 Connector](https://www.amazon.com/Wolfwhoop-XT60-Connector-Housing-Silicon/dp/B07C5J43ZL/ref=sr_1_8?crid=3DBE5J17M6SSD&keywords=xt60&qid=1681880289&sprefix=xt60%2Caps%2C74&sr=8-8)
 - [LiPo Battery balance charger](https://www.amazon.com/Hobby-Fans-Professional-Balance-Discharger/dp/B09XC91BWJ/ref=sr_1_5?crid=L1KBPU00R8YO&keywords=lipo+charger&qid=1681880645&sprefix=lipo+charger%2Caps%2C87&sr=8-5)
 - [ShareGoo 12mm Hex Wheel Rims & Tires](https://www.amazon.com/ShareGoo-Wheel-Rubber-Tires-Touring/dp/B0778NCJFL/ref=sr_1_1?keywords=sharegoo+12mm+hex+wheel+rims&qid=1681333316&sprefix=sharegoo+12mm+hex%2Caps%2C166&sr=8-1)
+- 3.3V Buck Converter
 
-## Schematic and Connection Guide
+## Schematic and Design
 ### Implementation of PID controller with MBED
 ![image](https://user-images.githubusercontent.com/69669967/235800219-5a44592d-1449-42e1-86f3-58e548a3ec01.png)
 Here is a simple schematic for our PID implementation: Raw accelerations and angular velocities measured from the IMU are fed into a PID controller, which in turn controls the stepper motors of the robot. The angle of the robot is then changed, and the new velocities and accelerations are fed back into the PID loop.
+
+### Custom Stepper Motor Library & Complementary Filter
+We built a custom stepper motor library to generate step pulses for the stepper drivers. The codes are all included in the repo.
+
+Also, we made a complementary filter to calculate the tilt angle of the robot based on accelerometer and gyroscope measurements from the IMU.
+
+### Mechanics
 
 ### Breadboard Setup
 ![image](https://user-images.githubusercontent.com/69669967/235801450-1d9c81b9-3a10-48d0-a94e-d1dc49098ff2.png)
 One IMU, Two stepper motor drivers are used.
 
 ### Schematic
+Pin connections?
+
+## Demo
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/aUbBUd-hBLI/0.jpg)](https://www.youtube.com/watch?v=aUbBUd-hBLI)
+
+!!Replace the video id after uploading the demo video!!
+
+link - https://www.youtube.com/watch?v=dQw4w9WgXcQ
 
 ## Source Code
 Every source code for this project is included in this repo.
