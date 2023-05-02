@@ -21,8 +21,14 @@ Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 - [LiPo Battery balance charger](https://www.amazon.com/Hobby-Fans-Professional-Balance-Discharger/dp/B09XC91BWJ/ref=sr_1_5?crid=L1KBPU00R8YO&keywords=lipo+charger&qid=1681880645&sprefix=lipo+charger%2Caps%2C87&sr=8-5)
 - [ShareGoo 12mm Hex Wheel Rims & Tires](https://www.amazon.com/ShareGoo-Wheel-Rubber-Tires-Touring/dp/B0778NCJFL/ref=sr_1_1?keywords=sharegoo+12mm+hex+wheel+rims&qid=1681333316&sprefix=sharegoo+12mm+hex%2Caps%2C166&sr=8-1)
 
-## Schematic
+## Schematic and Connection Guide
+### Device Setup
+### Schematic
 
 ## Source Code
+Every source code for this project is included in this repo.
+``` 
+#include "mbed.h"
+```
 
 ## Future Direction
