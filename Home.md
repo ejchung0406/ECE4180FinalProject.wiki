@@ -29,7 +29,7 @@ Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 Every source code for this project is included in this repo.
 
 PID.h
-```
+```cc
 #include "mbed.h"
 
 class PID {
@@ -48,7 +48,7 @@ class PID {
 ```
 
 PID.cpp
-```[PID.cpp]
+```cc
 #include "PID.h"
 
 void PID::initPID(float p, float i, float d, float freq) {
@@ -80,7 +80,7 @@ float PID::updatePID(float process_variable, float set_point) {
 ```
 
 main.cpp
-```
+```cc
 #include "mbed.h"
 #include "PID.h"
 
