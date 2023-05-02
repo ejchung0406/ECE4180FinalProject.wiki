@@ -4,7 +4,7 @@
 Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 
 ## Abstract
-In this project, our team designed and implemented a self-balancing robot using two stepper motors, an mBed microcontroller, and a lithium ion battery. The robot is able to balance itself on two wheels and move forward and backward.
+In this ECE4180 final project, our team designed and implemented a self-balancing robot using two stepper motors, an mBed microcontroller, and a lithium ion battery. The robot is able to balance itself on two wheels and move forward and backward.
 
 ## Table of Contents
 - [Project Idea](#project-idea)
