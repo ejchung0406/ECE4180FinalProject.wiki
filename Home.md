@@ -46,9 +46,28 @@ We built a custom stepper motor library to generate step pulses for the stepper 
 Also, we made a complementary filter to calculate the tilt angle of the robot based on accelerometer and gyroscope measurements from the IMU.
 
 ### Mechanics
+We used 3D printer to print necessary components to build the robot.
+
+![unnamed (1)](https://user-images.githubusercontent.com/69669967/235803810-153dc95b-53e0-4f40-bf1b-9927762a78fc.png)
+
+<p align="center"><b>Overall Structure</b></p>
+
+![unnamed](https://user-images.githubusercontent.com/69669967/235803817-212d8e65-b360-469a-9663-15d3f52ab9fe.png)
+
+<p align="center"><b>Side View</b></p>
+
+![unnamed (3)](https://user-images.githubusercontent.com/69669967/235803811-35cc52bb-fd65-465b-a9d2-2cf76349f18e.png)
+
+<p align="center"><b>Front View</b></p>
+
+![unnamed (4)](https://user-images.githubusercontent.com/69669967/235803814-edbc7bd3-631d-42ef-91dc-56c33af18cef.png)
+
+<p align="center"><b>Top View</b></p>
+
 
 ### Breadboard Setup
 ![image](https://user-images.githubusercontent.com/69669967/235801450-1d9c81b9-3a10-48d0-a94e-d1dc49098ff2.png)
+
 One IMU, Two stepper motor drivers are used.
 
 ### Schematic
