@@ -15,13 +15,14 @@ Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 ![image](https://user-images.githubusercontent.com/69669967/235796527-58da4d5f-e7f4-4e90-8ed8-fba71fe55b17.png)
 
 A PID (Proportional-Integral-Derivative) controller is a popular feedback control algorithm used in various fields, including engineering and robotics. It is designed to regulate a system's behavior by continuously adjusting an output value based on the error between a desired setpoint and the actual measurement. 
+
 The controller consists of three components: the proportional term (P), which generates an output proportional to the error; the integral term (I), which accumulates past errors to correct for steady-state errors; and the derivative term (D), which anticipates future changes by considering the rate of change of the error. By combining these three terms, the PID controller aims to achieve optimal and stable control of a system, ensuring it responds accurately and swiftly to changes in the input or disturbances. Its versatility and effectiveness have made the PID controller a widely used and respected tool in the realm of control systems.
 
 [![IMAGE](https://img.youtube.com/vi/aUbBUd-hBLI/0.jpg)](https://www.youtube.com/watch?v=aUbBUd-hBLI)
 
 Link - https://www.youtube.com/watch?v=aUbBUd-hBLI
 
-We built the self-balancing robot with mbed using the PID (Proportional-Integral-Derivative) controller. The PID controller, a popular control technique, continuously monitors the robot's tilt angle and generates corrective actions in real-time. By adjusting the motor speeds based on the error between the desired and actual angles, the PID controller effectively maintains the robot's equilibrium. The mbed platform provides a solid foundation for implementing the PID control system. With its impressive balancing capabilities, the self-balancing robot is a testament to the power of mbed and PID control in creating dynamic and autonomous robotic systems.
+Inspired by the video above, we built the self-balancing robot with mbed using the PID (Proportional-Integral-Derivative) controller. The PID controller, a popular control technique, continuously monitors the robot's tilt angle and generates corrective actions in real-time. By adjusting the motor speeds based on the error between the desired and actual angles, the PID controller effectively maintains the robot's equilibrium. The mbed platform provides a solid foundation for implementing the PID control system. With its impressive balancing capabilities, the self-balancing robot is a testament to the power of mbed and PID control in creating dynamic and autonomous robotic systems.
 
 ## Main Parts
 - LSM9DS1 IMU sensor
