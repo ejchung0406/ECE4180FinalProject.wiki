@@ -3,6 +3,9 @@
 ## Team Members
 Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 
+## Abstract
+In this project, our team designed and implemented a self-balancing robot using two stepper motors, an mBed microcontroller, and a lithium ion battery. The robot is able to balance itself on two wheels and move forward and backward.
+
 ## Table of Contents
 - [Project Idea](#-project-idea)
 - [Main Parts](#-main-parts)
@@ -18,6 +21,7 @@ A PID (Proportional-Integral-Derivative) controller is a popular feedback contro
 
 The controller consists of three components: the proportional term (P), which generates an output proportional to the error; the integral term (I), which accumulates past errors to correct for steady-state errors; and the derivative term (D), which anticipates future changes by considering the rate of change of the error. By combining these three terms, the PID controller aims to achieve optimal and stable control of a system, ensuring it responds accurately and swiftly to changes in the input or disturbances. Its versatility and effectiveness have made the PID controller a widely used and respected tool in the realm of control systems.
 
+### Balancing robots
 [![IMAGE](https://img.youtube.com/vi/aUbBUd-hBLI/0.jpg)](https://www.youtube.com/watch?v=aUbBUd-hBLI)
 
 Link - https://www.youtube.com/watch?v=aUbBUd-hBLI
