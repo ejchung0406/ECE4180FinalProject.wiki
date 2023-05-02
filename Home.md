@@ -7,11 +7,11 @@ Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 In this project, our team designed and implemented a self-balancing robot using two stepper motors, an mBed microcontroller, and a lithium ion battery. The robot is able to balance itself on two wheels and move forward and backward.
 
 ## Table of Contents
-- [Project Idea](#-project-idea)
-- [Main Parts](#-main-parts)
-- [Schematic](#-schematic)
-- [Source Code](#-source-code)
-- [Future Direction](#-future-direction)
+- [Project Idea](#project-idea)
+- [Main Parts](#main-parts)
+- [Schematic](#schematic)
+- [Source Code](#source-code)
+- [Future Direction](#future-direction)
 
 ## Project Idea
 ### PID Controller - [Wiki](https://en.wikipedia.org/wiki/PID_controller#:~:text=A%20proportional%E2%80%93integral%E2%80%93derivative%20controller,continuously%20calculates%20an%20error%20value)
