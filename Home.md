@@ -27,8 +27,97 @@ Sai Kit Tang (HKUST), Hyemin Lee (KAIST), Euijun Chung (KAIST)
 
 ## Source Code
 Every source code for this project is included in this repo.
-``` 
+
+PID.h
+```
 #include "mbed.h"
+
+class PID {
+    public: 
+        float Kp, Ki, Kd;
+        void initPID(float p, float i, float d, float period);
+        float updatePID(float process_variable, float set_point);
+    private:
+        uint16_t max, error_division_factor;
+        double dead_zone, error, p_error, error_d, error_sum, out;
+        volatile bool PID_flag;
+        uint32_t PID_elapsed_time;
+        void update();
+        Ticker loop;
+};
+```
+
+PID.cpp
+```[PID.cpp]
+#include "PID.h"
+
+void PID::initPID(float p, float i, float d, float freq) {
+    Kp = p;
+    Ki = i;
+    Kd = d;
+    loop.attach_us(callback(this, &PID::update), 1000000/freq);
+}
+
+void PID::update() {
+    PID_flag = true;
+}
+
+float PID::updatePID(float process_variable, float set_point) {
+    if (PID_flag) return out;
+    error = (set_point - process_variable) / error_division_factor;
+    error_d = error - p_error;
+    error_sum += error * Ki;
+    p_error = error;
+    if (error_sum > max) error_sum = max;
+    else if (error_sum < -max) error_sum = -max;
+    out = error * Kp + error_d * Kd + error_sum;
+    if (out > max) out = max;
+    else if (out < -max) out = -max;
+    else if (out < dead_zone && out > -dead_zone) out = 0;
+    PID_flag = false;
+    return out;
+}
+```
+
+main.cpp
+```
+#include "mbed.h"
+#include "PID.h"
+
+Ticker step;
+
+DigitalOut STEP_L(p21);
+DigitalOut DIR_L(p19);
+
+PID angle_loop;
+
+float pitch_angle = 0;
+
+int speed = 50;
+
+uint32_t step_value = 1000;
+
+void step_gen() {
+    //STEP_L = !STEP_L;
+    static uint32_t counter = 0;
+    if (counter >= step_value) {
+        counter = 0;
+        STEP_L = !STEP_L;
+    }
+    counter++;
+}
+
+// main() runs in its own thread in the OS
+int main()
+{
+    angle_loop.initPID(20, 0.1, 5, 250);
+    step.attach_us(&step_gen, 1000);
+    while (true) {
+        speed = angle_loop.updatePID(20, 0);
+        step_value = 10000/speed;
+        DIR_L = 0;
+    }
+}
 ```
 
 ## Future Direction
