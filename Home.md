@@ -21,12 +21,8 @@ A PID (Proportional-Integral-Derivative) controller is a popular feedback contro
 
 The controller consists of three components: the proportional term (P), which generates an output proportional to the error; the integral term (I), which accumulates past errors to correct for steady-state errors; and the derivative term (D), which anticipates future changes by considering the rate of change of the error. By combining these three terms, the PID controller aims to achieve optimal and stable control of a system, ensuring it responds accurately and swiftly to changes in the input or disturbances. Its versatility and effectiveness have made the PID controller a widely used and respected tool in the realm of control systems.
 
-### Balancing robots
-[![IMAGE](https://img.youtube.com/vi/aUbBUd-hBLI/0.jpg)](https://www.youtube.com/watch?v=aUbBUd-hBLI)
-
-Link - https://www.youtube.com/watch?v=aUbBUd-hBLI
-
-Inspired by the video above, we built the self-balancing robot with mbed using the PID (Proportional-Integral-Derivative) controller. The PID controller, a popular control technique, continuously monitors the robot's tilt angle and generates corrective actions in real-time. By adjusting the motor speeds based on the error between the desired and actual angles, the PID controller effectively maintains the robot's equilibrium. The mbed platform provides a solid foundation for implementing the PID control system. With its impressive balancing capabilities, the self-balancing robot is a testament to the power of mbed and PID control in creating dynamic and autonomous robotic systems.
+### Balancing Robot
+We built the self-balancing robot with mbed using the PID (Proportional-Integral-Derivative) controller. The PID controller continuously monitors the robot's tilt angle and generates corrective actions in real-time. By adjusting the motor speeds based on the error between the desired and actual angles, the PID controller effectively maintains the robot's equilibrium. The mbed platform provides a solid foundation for implementing the PID control system. With its impressive balancing capabilities, the self-balancing robot is a testament to the power of mbed and PID control in creating dynamic and autonomous robotic systems.
 
 ## Main Parts
 - LSM9DS1 IMU sensor
@@ -38,13 +34,20 @@ Inspired by the video above, we built the self-balancing robot with mbed using t
 - [ShareGoo 12mm Hex Wheel Rims & Tires](https://www.amazon.com/ShareGoo-Wheel-Rubber-Tires-Touring/dp/B0778NCJFL/ref=sr_1_1?keywords=sharegoo+12mm+hex+wheel+rims&qid=1681333316&sprefix=sharegoo+12mm+hex%2Caps%2C166&sr=8-1)
 
 ## Schematic and Connection Guide
-### Device Setup
+### Implementation of PID controller with MBED
+![image](https://user-images.githubusercontent.com/69669967/235800219-5a44592d-1449-42e1-86f3-58e548a3ec01.png)
+Here is a simple schematic for our PID implementation: Raw accelerations and angular velocities measured from the IMU are fed into a PID controller, which in turn controls the stepper motors of the robot. The angle of the robot is then changed, and the new velocities and accelerations are fed back into the PID loop.
+
+### Breadboard Setup
+![image](https://user-images.githubusercontent.com/69669967/235801450-1d9c81b9-3a10-48d0-a94e-d1dc49098ff2.png)
+One IMU, Two stepper motor drivers are used.
+
 ### Schematic
 
 ## Source Code
 Every source code for this project is included in this repo.
 
-PID.h
+**PID.h**
 ```cc
 #include "mbed.h"
 
@@ -63,7 +66,7 @@ class PID {
 };
 ```
 
-PID.cpp
+**PID.cpp**
 ```cc
 #include "PID.h"
 
@@ -95,7 +98,7 @@ float PID::updatePID(float process_variable, float set_point) {
 }
 ```
 
-main.cpp
+**main.cpp**
 ```cc
 #include "mbed.h"
 #include "PID.h"
@@ -136,4 +139,10 @@ int main()
 }
 ```
 
-## Future Direction
+## Future Directions
+We have thought of several things that can improve our self-balancing robot. By implementing these improvements, the self-balancing robot can reach new heights of versatility, user-friendliness, and potential for a wide range of applications.
+
+- Outer PID Loop for Speed Control: An outer PID loop improves the self-balancing robot's speed control by using feedback from sensors to regulate motor speeds. This enhances stability, navigation, and maneuverability, allowing the robot to adapt to different conditions and perform complex maneuvers more efficiently.
+- Remote Control + Steering: Remote control functionality with steering capabilities expands the range of applications and potential use cases for the self-balancing robot. Users can interact with the robot wirelessly and issue commands for movement and direction, facilitating seamless control and maneuverability.
+- Kalman Filter for Improved Angle Sensing: A Kalman filter significantly enhances the accuracy of the robot's sensed angle. By mitigating noise, drift, and other uncertainties present in sensor readings, the Kalman filter provides a more reliable and precise representation of the robot's tilt angle. This improvement translates into enhanced stability and balance control.
+- Additional Sensors for Autonomous Driving: Equipping the self-balancing robot with additional sensors enables it to perceive its environment and make intelligent decisions accordingly. These sensors provide valuable information for obstacle detection, path planning, and collision avoidance, enabling the robot to autonomously navigate its surroundings.
