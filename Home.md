@@ -74,11 +74,9 @@ One IMU, Two stepper motor drivers are used.
 Pin connections?
 
 ## Demo
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/aUbBUd-hBLI/0.jpg)](https://www.youtube.com/watch?v=aUbBUd-hBLI)
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/v6SMPkwJAaQ/0.jpg)](https://www.youtube.com/watch?v=v6SMPkwJAaQ)
 
-!!Replace the video id after uploading the demo video!!
-
-link - https://www.youtube.com/watch?v=dQw4w9WgXcQ
+link - https://www.youtube.com/watch?v=v6SMPkwJAaQ
 
 ## Source Code
 Every source code for this project is included in this repo.
