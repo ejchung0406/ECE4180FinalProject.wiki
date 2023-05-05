@@ -70,13 +70,12 @@ We used 3D printer to print necessary components to build the robot.
 
 One IMU, Two stepper motor drivers are used.
 
-### Schematic
-Pin connections?
-
 ## Demo
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/v6SMPkwJAaQ/0.jpg)](https://www.youtube.com/watch?v=v6SMPkwJAaQ)
 
 link - https://www.youtube.com/watch?v=v6SMPkwJAaQ
+
+Unfortunately, 3D printing of our whole chassis took too much time, so we had to build the robot with other plastic places to fix the parts such as the pillar and the breadboard. 
 
 ## Source Code
 Every source code for this project is included in this repo.
@@ -84,42 +83,42 @@ Every source code for this project is included in this repo.
 **PID.h**
 ```cc
 #include "mbed.h"
+#include <cstdint>
 
 class PID {
     public: 
         float Kp, Ki, Kd;
-        void initPID(float p, float i, float d, float period);
-        float updatePID(float process_variable, float set_point);
+        void initPID(float p, float i, float d, uint16_t dead_zone, uint16_t max);
+        int updatePID(float process_variable, float set_point);
+        void restartPID();
     private:
-        uint16_t max, error_division_factor;
-        double dead_zone, error, p_error, error_d, error_sum, out;
-        volatile bool PID_flag;
+        uint16_t dead_zone, max;
+        double error, p_error, error_d, error_sum;
+        int out;
         uint32_t PID_elapsed_time;
-        void update();
-        Ticker loop;
 };
 ```
 
 **PID.cpp**
 ```cc
 #include "PID.h"
+#include <cstdint>
 
-void PID::initPID(float p, float i, float d, float freq) {
+void PID::initPID(float p, float i, float d, uint16_t dz, uint16_t MAX) {
     Kp = p;
     Ki = i;
     Kd = d;
-    loop.attach_us(callback(this, &PID::update), 1000000/freq);
+    dead_zone = dz;
+    max = MAX;
+    PID_elapsed_time = us_ticker_read();
 }
 
-void PID::update() {
-    PID_flag = true;
-}
-
-float PID::updatePID(float process_variable, float set_point) {
-    if (PID_flag) return out;
-    error = (set_point - process_variable) / error_division_factor;
-    error_d = error - p_error;
-    error_sum += error * Ki;
+int PID::updatePID(float process_variable, float set_point) {
+    float dt = us_ticker_read() - PID_elapsed_time;
+    PID_elapsed_time = us_ticker_read();
+    error = set_point - process_variable;
+    error_d = (error - p_error) / dt;
+    error_sum += error * dt * Ki;
     p_error = error;
     if (error_sum > max) error_sum = max;
     else if (error_sum < -max) error_sum = -max;
@@ -127,8 +126,12 @@ float PID::updatePID(float process_variable, float set_point) {
     if (out > max) out = max;
     else if (out < -max) out = -max;
     else if (out < dead_zone && out > -dead_zone) out = 0;
-    PID_flag = false;
     return out;
+}
+
+void PID::restartPID() {
+    error_sum = 0;
+    p_error = 0;
 }
 ```
 
@@ -136,40 +139,142 @@ float PID::updatePID(float process_variable, float set_point) {
 ```cc
 #include "mbed.h"
 #include "PID.h"
+#include "Stepper.h"
+#include "LSM9DS1.h"
+#define PI 3.14159
 
 Ticker step;
 
-DigitalOut STEP_L(p21);
-DigitalOut DIR_L(p19);
-
+Serial pc(USBTX, USBRX);
 PID angle_loop;
+Stepper Steppers(p21, p19, p14, p15);
 
-float pitch_angle = 0;
+int speed = 0;
 
-int speed = 50;
+float pitch = 0;
 
-uint32_t step_value = 1000;
+float set_point = -4.2;
 
-void step_gen() {
-    //STEP_L = !STEP_L;
-    static uint32_t counter = 0;
-    if (counter >= step_value) {
-        counter = 0;
-        STEP_L = !STEP_L;
-    }
-    counter++;
+bool start = 0;
+
+void comFilter(float ax, float ay, float az, float gx) {
+    static float angle_accel = 0;
+    static uint32_t gyro_elapsed_time = us_ticker_read();
+    angle_accel = atan2(ay, az);
+    angle_accel *= 180.0 / PI;
+    pitch -= gx * (us_ticker_read() - gyro_elapsed_time) * 0.00000000747;
+    gyro_elapsed_time = us_ticker_read();
+    pitch = pitch * 0.996 + angle_accel * 0.004;
 }
-
 // main() runs in its own thread in the OS
 int main()
 {
-    angle_loop.initPID(20, 0.1, 5, 250);
-    step.attach_us(&step_gen, 1000);
-    while (true) {
-        speed = angle_loop.updatePID(20, 0);
-        step_value = 10000/speed;
-        DIR_L = 0;
+    pc.baud(115200);
+    LSM9DS1 IMU(p9, p10, 0xD6, 0x3C);
+    IMU.begin();
+    if (!IMU.begin()) {
+        pc.printf("Failed to communicate with LSM9DS1.\n");
     }
+    IMU.calibrate(1);
+    IMU.gBias[0] = -4.538422;
+    IMU.gBias[1] = 0.500946;
+    IMU.gBias[2] = 0.889740;
+    IMU.gBiasRaw[0] = -607;
+    IMU.gBiasRaw[1] = 67;
+    IMU.gBiasRaw[2] = 119;
+    IMU.aBias[0] = 0.048767;
+    IMU.aBias[1] = 0.020691;
+    IMU.aBias[2] = -0.004700;
+    IMU.aBiasRaw[0] = 799;
+    IMU.aBiasRaw[1] = 339;
+    IMU.aBiasRaw[2] = -77;
+    angle_loop.initPID(16, 0.00001, 10000, 10, 400);
+
+    while (true) {
+        IMU.readAccel();
+        IMU.readGyro();
+        comFilter(IMU.ax, IMU.ay, IMU.az, IMU.gx);
+        if (!start) {
+            float start_angle = atan2((float)IMU.ay, (float)IMU.az) * 180.0 / PI;
+            if (start_angle < 1 && start_angle > -1) {
+                pitch = atan2((float)IMU.ay, (float)IMU.az) * 180.0 / PI;
+                angle_loop.restartPID();
+                start = 1;
+            }
+        }
+        else {
+            speed = angle_loop.updatePID(pitch, set_point);
+            Steppers.setSpeed(speed, 0);
+        }
+        if (pitch > 40 || pitch < -40) {
+            start = 0;
+            Steppers.setSpeed(0, 0);
+        }
+        pc.printf("Pitch %f, Speed: %d, Set point %f\n\r", pitch, speed, set_point);
+    }
+}
+```
+
+**stepper.h**
+```cc
+#include "mbed.h"
+
+class Stepper {
+    public: 
+        Stepper(PinName step_pin_L, PinName dir_pin_L, PinName step_pin_R, PinName dir_pin_R);
+        void setSpeed(int spd_L, int spd_R);
+    private:
+        Ticker stepTick;
+        DigitalOut step_L;
+        DigitalOut dir_L;
+        DigitalOut step_R;
+        DigitalOut dir_R;
+        int speed_L;
+        int speed_R;
+        uint16_t step_duration_L;
+        uint16_t step_duration_R;
+        volatile uint16_t L_counter;
+        volatile uint16_t R_counter;
+        void stepGen();
+};
+```
+
+**stepper.cpp**
+```cc
+#include "Stepper.h"
+
+Stepper::Stepper(PinName step_pin_L, PinName dir_pin_L, PinName step_pin_R, PinName dir_pin_R)
+    :step_L(step_pin_L), dir_L(dir_pin_L), step_R(step_pin_R), dir_R(dir_pin_R) {
+    LPC_GPIO2->FIODIR |= (1<<5);
+    stepTick.attach_us(this, &Stepper::stepGen, 20);
+}
+
+void Stepper::setSpeed(int spd_L, int spd_R) {
+    speed_L = spd_L;
+    if (speed_L)
+        step_duration_L = 5000/abs(speed_L);
+    speed_R = spd_R;
+    if (speed_R)
+        step_duration_R = 5000/abs(speed_R);
+    dir_L = speed_L > 0;
+    dir_R = speed_R > 0;
+}
+
+void Stepper::stepGen() {
+    if (speed_L) {
+        if (L_counter < step_duration_L)
+            L_counter++;
+        else if (L_counter == step_duration_L) {
+            LPC_GPIO2->FIOSET |= (1<<5);
+            L_counter = 0;
+        }
+        else
+            L_counter = 0;
+        if (L_counter == 1)
+            LPC_GPIO2->FIOCLR |= (1<<5);
+    }
+    else 
+        L_counter = 0;
 }
 ```
 
